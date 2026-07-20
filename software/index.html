@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pantry+ | Grocery Management</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+</head>
+<body>
+  <button id="sidebarToggle" class="sidebar-toggle">Toggle Sidebar</button>
+
+  <div class="sidebar" id="sidebar">
+    <h1>Pantry+</h1>
+    <a href="#" data-view="add">Add New Grocery</a>
+    <a href="#" data-view="update">Update Grocery</a>
+    <a href="#" data-view="stock">Stock Levels</a>
+    <a href="#" data-view="delete">Delete Grocery</a>
+  </div>
+
+  <div class="main-content">
+
+    <!-- HOME -->
+    <div id="view-home" class="view active">
+      <div class="card welcome-card">
+        <h2>Welcome to Pantry+</h2>
+        <p>Manage your pantry efficiently with the following options:</p>
+        <div class="menu-list">
+          <button class="menu-btn" data-view="add">Add New Grocery</button>
+          <button class="menu-btn" data-view="update">Update Grocery</button>
+          <button class="menu-btn" data-view="stock">View Grocery Stocks</button>
+          <button class="menu-btn" data-view="delete">Delete Grocery</button>
+        </div>
+        <p class="hint">To get started, select an option from the list above.</p>
+      </div>
+    </div>
+
+    <!-- ADD -->
+    <div id="view-add" class="view">
+      <div class="card">
+        <h2>Add New Grocery</h2>
+        <form id="addForm">
+          <label>Grocery Name</label>
+          <input type="text" id="addName" required />
+
+          <label>Expiry Date</label>
+          <input type="date" id="addExpiry" required />
+
+          <label>Assign Load Cell (optional)</label>
+          <select id="addScale">
+            <option value="">Manual Entry</option>
+            <option value="Scale1">Scale 1</option>
+            <option value="Scale2">Scale 2</option>
+            <option value="Scale3">Scale 3</option>
+          </select>
+
+          <label id="manualWeightLabel">Weight (g)</label>
+          <input type="number" id="addWeight" step="0.1" />
+
+          <button type="submit" class="primary-btn">Add Grocery</button>
+        </form>
+        <p id="addStatus" class="status-msg"></p>
+      </div>
+      <button class="back-btn" data-view="home">Back to Home</button>
+    </div>
+
+    <!-- UPDATE -->
+    <div id="view-update" class="view">
+      <div class="card">
+        <h2>Update Grocery Weight</h2>
+        <form id="updateForm">
+          <label>Select Grocery</label>
+          <select id="updateSelect"></select>
+
+          <label>Select Input Method</label>
+          <div class="radio-row">
+            <label><input type="radio" name="inputMethod" value="manual" checked /> Manual Entry</label>
+            <label><input type="radio" name="inputMethod" value="loadcell" /> Load Cell</label>
+          </div>
+
+          <div id="manualEntryBlock">
+            <label>Weight (g)</label>
+            <input type="number" id="updateWeight" step="0.1" />
+          </div>
+
+          <div id="loadCellBlock" class="hidden">
+            <label>Select Load Cell</label>
+            <div class="radio-row" id="loadCellChoices"></div>
+          </div>
+
+          <label>New Expiry Date</label>
+          <input type="date" id="updateExpiry" />
+
+          <button type="submit" class="primary-btn">Update Grocery</button>
+        </form>
+        <p id="updateStatus" class="status-msg"></p>
+      </div>
+      <button class="back-btn" data-view="home">Back to Home</button>
+    </div>
+
+    <!-- STOCK -->
+    <div id="view-stock" class="view">
+      <div class="card">
+        <h2>Stock Levels</h2>
+
+        <label>Sort by:</label>
+        <select id="sortBy">
+          <option value="expiry">Expiry Date</option>
+          <option value="weight">Weight</option>
+          <option value="name">Name</option>
+        </select>
+
+        <div class="threshold-row">
+          <label>Weight (g): <input type="number" id="weightThreshold" value="100" /></label>
+          <label>Number of days: <input type="number" id="daysThreshold" value="10" /></label>
+          <button id="applyThresholds" class="primary-btn">Apply</button>
+        </div>
+
+        <div class="legend">
+          <h3>Legend</h3>
+          <div><span class="swatch row-low-stock"></span> Low stock (Red)</div>
+          <div><span class="swatch row-expiring"></span> Nearing expiry (Yellow)</div>
+          <div><span class="swatch row-both"></span> Low stock and nearing expiry (Orange)</div>
+        </div>
+
+        <table id="stockTable">
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Weight (g)</th><th>Expiry Date</th><th>Days Until Expiry</th></tr>
+          </thead>
+          <tbody id="grocery-list"></tbody>
+        </table>
+      </div>
+      <button class="back-btn" data-view="home">Back to Home</button>
+    </div>
+
+    <!-- DELETE -->
+    <div id="view-delete" class="view">
+      <div class="card">
+        <h2>Delete Grocery</h2>
+        <form id="deleteForm">
+          <label>Select Grocery</label>
+          <select id="deleteSelect"></select>
+          <button type="submit" class="danger-btn">Delete</button>
+        </form>
+        <p id="deleteStatus" class="status-msg"></p>
+      </div>
+      <button class="back-btn" data-view="home">Back to Home</button>
+    </div>
+
+  </div>
+
+  <footer>&copy; 2024 Pantry+ | Grocery Management App</footer>
+
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
